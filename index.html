@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prof. Jogendra Nath Behera Lab | NISER</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30,60,114,0.9), rgba(42,82,152,0.9)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23e3f2fd" width="1200" height="600"/><circle fill="%23bbdefb" opacity="0.6" cx="200" cy="150" r="100"/><circle fill="%2390caf9" opacity="0.4" cx="900" cy="300" r="150"/><circle fill="%2342a5f5" opacity="0.3" cx="600" cy="450" r="80"/></svg>');
+            background-size: cover;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ff6b35;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #e55a2b;
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1e3c72;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+            padding: 5rem 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #1e3c72;
+        }
+
+        .about-image {
+            text-align: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* Research Section */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .research-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .research-card:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Members Section */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .member-card {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 4px solid #1e3c72;
+        }
+
+        /* Publications */
+        .publication-item {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-left: 4px solid #ff6b35;
+        }
+
+        .publication-title {
+            font-weight: 600;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Instruments */
+        .instruments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .instrument-card {
+            text-align: center;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .instrument-image {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            background: #e3f2fd;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #1e3c72;
+        }
+
+        /* Contact */
+        .contact {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #ff6b35;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+        }
+
+        .admin-panel h4 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">JNB Lab | NISER</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#members">Members</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#instruments">Instruments</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Prof. Jogendra Nath Behera Lab</h1>
+            <p>Advancing Scientific Discovery at National Institute of Science Education and Research</p>
+            <a href="#about" class="cta-button">Learn More</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About the Lab</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Prof. Jogendra Nath Behera</h3>
+                    <p>Welcome to the research group of Prof. Jogendra Nath Behera at NISER. Our lab focuses on cutting-edge research in [Your Research Area - Update this]. We combine advanced experimental techniques with computational modeling to push the boundaries of scientific understanding.</p>
+                    <br>
+                    <p>Our team consists of dedicated PhD students, postdocs, and collaborators working together to make significant contributions to the scientific community.</p>
+                    <div class="admin-panel">
+                        <h4><i class="fas fa-edit"></i> Admin: Update About Section</h4>
+                        <small>Replace this text with your actual research description</small>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://via.placeholder.com/400x500/1e3c72/ffffff?text=Prof.+J.N.+Behera" alt="Prof. Jogendra Nath Behera">
+                    <p style="font-size: 0.9rem; margin-top: 1rem; color: #666;">
+                        <i class="fas fa-edit"></i> Upload your photo here
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research">
+        <div class="container">
+            <h2 class="section-title">Research Areas</h2>
+            <div class="research-grid">
+                <div class="research-card">
+                    <i class="fas fa-flask" style="font-size: 3rem; color: #ff6b35; margin-bottom: 1rem;"></i>
+                    <h3>Project 1</h3>
+                    <p>Description of your first major research project. Add details about objectives, methodology, and key findings.</p>
+                </div>
+                <div class="research-card">
+                    <i class="fas fa-microscope" style="font-size: 3rem; color: #ff6b35; margin-bottom: 1rem;"></i>
+                    <h3>Project 2</h3>
+                    <p>Description of your second research project. Highlight novel approaches and expected impact.</p>
+                </div>
+                <div class="research-card">
+                    <i class="fas fa-chart-line" style="font-size: 3rem; color: #ff6b35; margin-bottom: 1rem;"></i>
+                    <h3>Project 3</h3>
+                    <p>Third research area with specific focus and interdisciplinary applications.</p>
+                </div>
+            </div>
+            <div class="admin-panel" style="margin-top: 2rem;">
+                <h4><i class="fas fa-plus"></i> Admin: Add Research Projects</h4>
+                <small>Click to add/edit research projects</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Members Section -->
+    <section id="members">
+        <div class="container">
+            <h2 class="section-title">Lab Members</h2>
+            
+            <!-- Present Students -->
+            <h3 style="text-align: center; margin-bottom: 2rem; color: #1e3c72;">Present Students</h3>
+            <div class="members-grid">
+                <div class="member-card">
+                    <img src="https://via.placeholder.com/120x120/1e3c72/ffffff?text=Student+1" alt="Student 1" class="member-photo">
+                    <h4>John Doe</h4>
+                    <p>PhD Student (Year 3)</p>
+                    <p><strong>Thesis:</strong> Topic Title</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://via.placeholder.com/120x120/2a5298/ffffff?text=Student+2" alt="Student 2" class="member-photo">
+                    <h4>Jane Smith</h4>
+                    <p>PhD Student (Year 2)</p>
+                    <p><strong>Thesis:</strong> Topic Title</p>
+                </div>
+                <!-- Add more students -->
+            </div>
+
+            <!-- Alumni -->
+            <h3 style="text-align: center; margin: 4rem 0 2rem; color: #666;">Alumni</h3>
+            <div class="members-grid">
+                <div class="member-card">
+                    <img src="https://via.placeholder.com/120x120/666/ffffff?text=Alum+1" alt="Alumni 1" class="member-photo">
+                    <h4>Dr. Alice Johnson</h4>
+                    <p>PhD 2023 | Postdoc at XYZ University</p>
+                </div>
+                <div class="member-card">
+                    <img src="https://via.placeholder.com/120x120/888/ffffff?text=Alum+2" alt="Alumni 2" class="member-photo">
+                    <h4>Dr. Bob Wilson</h4>
+                    <p>PhD 2022 | Industry Research Scientist</p>
+                </div>
+            </div>
+
+            <div class="admin-panel" style="margin-top: 2rem;">
+                <h4><i class="fas fa-users"></i> Admin: Manage Members</h4>
+                <small>Add/edit student & alumni photos and details</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications">
+        <div class="container">
+            <h2 class="section-title">Recent Publications</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="publication-item">
+                    <div class="publication-title">1. Title of Your Latest Paper (2024)</div>
+                    <p>Authors, Journal Name, Volume(Issue), Pages, DOI: xxx.xxx/xxxx</p>
+                    <a href="#" style="color: #ff6b35;">[PDF]</a>
+                </div>
+                <div class="publication-item">
+                    <div class="publication-title">2. Another Recent Paper (2024)</div>
+                    <p>Authors, Journal Name, Volume(Issue), Pages, DOI: xxx.xxx/xxxx</p>
+                    <a href="#" style="color: #ff6b35;">[PDF]</a>
+                </div>
+                <!-- Add more publications -->
+            </div>
+            <div class="admin-panel" style="margin-top: 2rem;">
+                <h4><i class="fas fa-file-alt"></i> Admin: Upload Latest Papers</h4>
+                <small>Add new publications with PDF links</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instruments -->
+    <section id="instruments">
+        <div class="container">
+            <h2 class="section-title">Lab Instruments</h2>
+            <div class="instruments-grid">
+                <div class="instrument-card">
+                    <div class="instrument-image">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3>XRF Spectrometer</h3>
+                    <p>High-resolution X-ray fluorescence analysis</p>
+                </div>
+                <div class="instrument-card">
+                    <div class="instrument-image">
+                        <i class="fas fa-burn"></i>
+                    </div>
+                    <h3>Muffle Furnace</h3>
+                    <p>High-temperature sample treatment</p>
+                </div>
+                <div class="instrument-card">
+                    <div class="instrument-image">
+                        <i class="fas fa-weight-hanging"></i>
+                    </div>
+                    <h3>Analytical Balance</h3>
+                    <p>0.1 mg precision weighing</p>
+                </div>
+            </div>
+            <div class="admin-panel" style="margin-top: 2rem;">
+                <h4><i class="fas fa-cogs"></i> Admin: Add Instruments</h4>
+                <small>List all lab equipment with photos</small
